@@ -1,9 +1,9 @@
 {
   "name": "@smmall/cli",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Upload files to Smmall Cloud from the command line",
   "bin": {
-    "smmall": "./bin/smmall.js"
+    "smmall": "bin/smmall.js"
   },
   "main": "./src/index.js",
   "scripts": {

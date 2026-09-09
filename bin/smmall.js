@@ -62,7 +62,7 @@ program
       process.exit(1);
     }
 
-    const { url, code, customDomain } = uploadData;
+    const { url, code, customDomain, uploadHeaders } = uploadData;
 
     const bar = new cliProgress.SingleBar({
       format: `Uploading  ${chalk.cyan('{bar}')} {percentage}%  {value}/{total}`,
@@ -77,7 +77,7 @@ program
     const fileBuffer = fs.readFileSync(resolved);
 
     try {
-      await putToS3(url, fileBuffer, mimeType, (loaded, total) => {
+      await putToS3(url, fileBuffer, mimeType, uploadHeaders, (loaded, total) => {
         bar.update(loaded, { value: formatBytes(loaded), total: formatBytes(total) });
       });
     } catch (err) {

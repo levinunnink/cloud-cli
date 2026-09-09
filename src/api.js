@@ -26,9 +26,13 @@ async function createUpload(token, domain, { name, mimeType, size }) {
   return data;
 }
 
-async function putToS3(presignedUrl, fileBuffer, mimeType, onProgress) {
+async function putToS3(presignedUrl, fileBuffer, mimeType, uploadHeaders, onProgress) {
   await axios.put(presignedUrl, fileBuffer, {
-    headers: { 'Content-Type': mimeType },
+    // R2 requires custom object metadata as request headers (S3 accepts them
+    // hoisted into the presigned URL's query string; R2 does not). The API
+    // returns them under `uploadHeaders`; forward them or R2 rejects the PUT
+    // with SignatureDoesNotMatch. Empty/undefined for S3 uploads.
+    headers: { 'Content-Type': mimeType, ...(uploadHeaders || {}) },
     maxBodyLength: Infinity,
     maxContentLength: Infinity,
     onUploadProgress(event) {
